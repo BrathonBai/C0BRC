@@ -1,0 +1,23 @@
+c0-video-remote
+===============
+
+An independent, local-build CardputerZero remote.  It is not affiliated with
+M5Stack, ByteDance, Bilibili, YouTube or Apple.
+
+Portions of the BlueZ D-Bus HID peripheral implementation are adapted from:
+
+  CPZ Cat (cpzbtkbd.py) — https://github.com/DD-HIBIKI/cpzcat
+  MIT License, Copyright (c) 2026 DD-HIBIKI
+
+The HID keyboard/consumer report map and BLE HOGP characteristic layout also
+draw on:
+
+  Pocket Keyboard — https://github.com/CharlexH/cardputer-kbd
+  Apache License 2.0, Copyright 2026 CharlexH
+
+The framebuffer/evdev/font conventions follow the MIT-licensed Qigua app in
+the same CardputerZero workspace (https://github.com/BrathonBai/qigua).
+
+The full licence texts are bundled under third_party/ and installed under
+/usr/share/doc/c0-video-remote/third_party/.
+

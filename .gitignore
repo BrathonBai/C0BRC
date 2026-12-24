@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+tests/_tmp_model_*/
+tests/_tmp_host_*/
+tests/_pytest_*
+screenshots/_test_*.png
+screenshots/_inspect_*.png
+research/*.ipa
+research/*.app/
+research/Payload/
+.DS_Store

@@ -1,0 +1,46 @@
+{
+  "package_name": "c0-video-remote",
+  "version": "0.2.1",
+  "app_name": "C0BRC",
+  "bin_name": "c0-video-remote",
+  "description": "C0BRC (CardputerZero Bluetooth Remote Control): BLE HID video remote for iPhone/iPad with manual platform profiles (Douyin, Bilibili, YouTube, generic media).",
+  "store": {
+    "summary": "把 CardputerZero 变成 iPhone/iPad 的蓝牙视频遥控器：4–7 手动选平台，播放、点赞、收藏、调速。",
+    "description": "C0BRC — CardputerZero Bluetooth Remote Control\n\n把 CardputerZero（c0）变成一支蓝牙视频遥控器。通过标准 BLE HID 连接 iPhone / iPad，无需在手机上安装 App；不联网、不投屏，也不读取手机内容。\n\n【怎么用】\n1. 在 APPLaunch 打开 C0BRC，首次使用会显示配对页；错过窗口可按 8 进入连接页，再按 Enter。\n2. iPhone / iPad 打开“设置 → 蓝牙”，选择“C0 Video Remote”，按提示确认六位配对码。\n3. 按屏幕下方 4–7 手动选择视频平台：4 抖音、5 B站、6 YouTube、7 通用媒体；8 打开蓝牙连接页。\n4. 按 F / X 翻页或快退快进，Space / Enter 播放暂停，L 点赞，B 收藏，A / S 减速 / 加速。长按 Esc 1.8 秒退出并回到 APPLaunch。\n\n【按键提示】\n顶部状态栏显示蓝牙连接状态。每个动作格左上角是 c0 实体键，右上角带 → 的是实际发给 iPad 的快捷键。未连接或当前平台不支持时，只在 c0 本机提示，不会乱发按键。\n\n【兼容说明】\niOS / iPadOS 不向普通蓝牙外设开放前台 App 信息，所以必须按 4–7 手动选平台，不能自动识别。不同版本、地区的视频 App 快捷键可能不同：B站 iPad 的点赞 / 收藏和 YouTube 的点赞 / 收藏没有稳定默认键，界面会显示“不支持”；B站和 YouTube 的倍速键是桌面版默认映射，实际效果以你的 App 版本为准。默认映射可在 ~/.config/c0-video-remote/profiles.json 覆盖。\n\nMIT License · 无需 Root · 只使用系统蓝牙",
+    "locales": {
+      "zh-CN": {
+        "title": "C0BRC",
+        "summary": "把 CardputerZero 变成 iPhone/iPad 的蓝牙视频遥控器：4–7 手动选平台，播放、点赞、收藏、调速。",
+        "description": "C0BRC — CardputerZero Bluetooth Remote Control\n\n把 CardputerZero（c0）变成一支蓝牙视频遥控器。通过标准 BLE HID 连接 iPhone / iPad，无需在手机上安装 App；不联网、不投屏，也不读取手机内容。\n\n【怎么用】\n1. 在 APPLaunch 打开 C0BRC，首次使用会显示配对页；错过窗口可按 8 进入连接页，再按 Enter。\n2. iPhone / iPad 打开“设置 → 蓝牙”，选择“C0 Video Remote”，按提示确认六位配对码。\n3. 按屏幕下方 4–7 手动选择视频平台：4 抖音、5 B站、6 YouTube、7 通用媒体；8 打开蓝牙连接页。\n4. 按 F / X 翻页或快退快进，Space / Enter 播放暂停，L 点赞，B 收藏，A / S 减速 / 加速。长按 Esc 1.8 秒退出并回到 APPLaunch。\n\n【按键提示】\n顶部状态栏显示蓝牙连接状态。每个动作格左上角是 c0 实体键，右上角带 → 的是实际发给 iPad 的快捷键。未连接或当前平台不支持时，只在 c0 本机提示，不会乱发按键。\n\n【兼容说明】\niOS / iPadOS 不向普通蓝牙外设开放前台 App 信息，所以必须按 4–7 手动选平台，不能自动识别。不同版本、地区的视频 App 快捷键可能不同：B站 iPad 的点赞 / 收藏和 YouTube 的点赞 / 收藏没有稳定默认键，界面会显示“不支持”；B站和 YouTube 的倍速键是桌面版默认映射，实际效果以你的 App 版本为准。默认映射可在 ~/.config/c0-video-remote/profiles.json 覆盖。\n\nMIT License · 无需 Root · 只使用系统蓝牙"
+      }
+    },
+    "categories": [
+      "Media",
+      "System Tools"
+    ],
+    "screenshots": [
+      "screenshots/01-douyin.png",
+      "screenshots/02-bilibili.png",
+      "screenshots/03-youtube.png",
+      "screenshots/04-pairing.png"
+    ],
+    "icon": "assets/images/icon-256.png",
+    "license": "MIT",
+    "source_repo": "https://github.com/BrathonBai/C0BRC",
+    "permissions": {
+      "camera": false,
+      "microphone": false,
+      "imu": false,
+      "network": false,
+      "additional_hardware": false,
+      "background_service": false,
+      "external_display": false
+    },
+    "author": {
+      "github": "BrathonBai",
+      "display_name": "fiddling科技工作室",
+      "website": "https://fiddling.work"
+    },
+    "share_code": "C0RC"
+  }
+}
