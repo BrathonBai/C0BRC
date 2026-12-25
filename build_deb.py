@@ -26,7 +26,7 @@ MAINTAINER = "CardputerZero Local Build <noreply@localhost>"
 SHARE = f"usr/share/APPLaunch/share/{APP_ID}"
 
 RUNTIME_FILES = (
-    "app.py", "ble_hid.py", "device.py", "hid.py", "model.py", "ui.py",
+    "app.py", "ble_hid.py", "bt_tune.py", "device.py", "hid.py", "model.py", "ui.py",
 )
 
 WRAPPER = """#!/bin/sh

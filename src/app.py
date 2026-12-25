@@ -7,11 +7,13 @@ import fcntl
 import logging
 from pathlib import Path
 import signal
+import threading
 import time
 
 from gi.repository import GLib
 
 from ble_hid import BleHidManager
+from bt_tune import request_after_ready as tune_ble_after_ready
 from device import Keyboard, Screen
 from model import LinkSnapshot, RemoteModel, load_profiles
 from ui import render
@@ -22,7 +24,7 @@ LOCK_PATH = Path("/tmp/c0-video-remote.lock")
 
 ESC_HOLD_EXIT_S = 1.8
 ESC_HOLD_SHOW_S = 0.25
-INPUT_POLL_MS = 30
+INPUT_POLL_MS = 15
 BLE_POLL_MS = 250
 DRAW_TICK_MS = 100
 
@@ -55,6 +57,8 @@ class RemoteApp:
         self._exiting = False
         self._quit_requested = False
         self._last_grab_try = 0.0
+        self._was_ready = False
+        self._tune_started_for_connection = False
 
     # ---------------------------------------------------------------- startup
     def startup(self) -> None:
@@ -189,9 +193,31 @@ class RemoteApp:
             try:
                 snap = self.ble.poll()
                 self.model.update_link(snap, time.monotonic(), can_pair=self.ble.can_pair())
+                if snap.ready and not self._was_ready:
+                    self._start_latency_tuning()
+                elif not snap.ready:
+                    self._tune_started_for_connection = False
+                self._was_ready = snap.ready
             except Exception:
                 LOG.exception("BLE poll failed")
         return True
+
+    def _start_latency_tuning(self) -> None:
+        if self._tune_started_for_connection:
+            return
+        self._tune_started_for_connection = True
+        # Never block the GLib input loop: the central may take seconds to
+        # answer the connection-update request.
+        threading.Thread(
+            target=self._tune_worker, name="c0brc-ble-tune", daemon=True
+        ).start()
+
+    @staticmethod
+    def _tune_worker() -> None:
+        try:
+            tune_ble_after_ready(LOG)
+        except Exception:
+            LOG.exception("BLE latency tuning worker failed")
 
     def _tick_draw(self) -> bool:
         if self._exiting:

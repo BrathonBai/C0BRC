@@ -66,8 +66,10 @@ HID_SERVICE_HANDLE = 0x0500
 ADV_INTERVAL_MIN_MS = 20
 ADV_INTERVAL_MAX_MS = 40
 
-KEY_HOLD_S = 0.040
-KEY_GAP_S = 0.030
+# CPZ Cat's verified HOGP pacing for a 15 ms connection interval: press hold
+# slightly longer than one interval so press/release are distinct events.
+KEY_HOLD_S = 0.022
+KEY_GAP_S = 0.018
 
 
 def _dbytes(value: bytes):

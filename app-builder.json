@@ -1,6 +1,6 @@
 {
   "package_name": "c0-video-remote",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "app_name": "C0BRC",
   "bin_name": "c0-video-remote",
   "description": "C0BRC (CardputerZero Bluetooth Remote Control): BLE HID video remote for iPhone/iPad with manual platform profiles (Douyin, Bilibili, YouTube, generic media).",

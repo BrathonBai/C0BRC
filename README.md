@@ -91,8 +91,14 @@ C0BRC（CardputerZero Bluetooth Remote Control）是 CardputerZero 专用的蓝�
 （Architecture: all，无交叉编译产物）：
 
 ```bash
-sudo apt install --no-install-recommends ./c0-video-remote_0.2.1_all.deb
+sudo apt install --no-install-recommends ./c0-video-remote_0.2.2_all.deb
 systemctl --user restart APPLaunch
+```
+
+想要更跟手的响应，安装后再执行一次（只需做一次；BlueZ 升级后可能重置）：
+
+```bash
+sudo setcap cap_net_admin,cap_net_raw+ep /usr/bin/hcitool
 ```
 
 然后在 APPLaunch 里打开「C0BRC」。`.deb` 会安装：
@@ -107,6 +113,18 @@ systemctl --user restart APPLaunch
 
 运行时依赖：`python3`、`python3-pil`、`python3-dbus`、`python3-gi`、`bluez`、`fonts-noto-cjk`。
 不需要 root、不需要常驻服务、不访问网络；配对由 BlueZ 保存，不写系统蓝牙配置目录。
+
+### 低延迟优化（v0.2.2）
+
+iPad 是 BLE Central，连接间隔由它决定；不请求时通常是 30–50ms。应用在每次 HID 通道就绪后，
+会于后台调用 BlueZ 自带的 `hcitool lecup`，请求 **15ms 间隔、latency 0、6 秒超时**。
+实测 iPad 接受该请求，HCI 日志确认间隔降为 15ms；c0 的按键保持/释放间隔也从 40/30ms
+降到 22/18ms，输入轮询从 30ms 降到 15ms。
+
+- 没有给 `hcitool` 上述文件能力时，应用照常工作，只是保持默认间隔，日志会提示执行 setcap。
+- 如想临时关闭低延迟请求：`C0BRC_BT_TUNE=0`。
+- 若打开「设置 → 辅助功能 → 键盘与输入 → 全键盘控制」，方向键会被系统拿去移动焦点，
+  在抖音里可能表现为翻错页或卡在过渡页；使用本应用时请关闭它。
 
 ## 首次配对与连接
 
@@ -164,13 +182,13 @@ HID 主机地址记在 `hosts.json`，用来判断首次启动是否需要自动
 python -m unittest discover -s tests -v       # HID/配置/UI 纯逻辑测试
 python tools/make_icon.py                     # assets/images/icon*.png
 python tools/render_previews.py               # screenshots/*.png（320×170）
-python build_deb.py                           # dist/c0-video-remote_0.2.1_all.deb
-python tools/check_package.py dist/c0-video-remote_0.2.1_all.deb
+python build_deb.py                           # dist/c0-video-remote_0.2.2_all.deb
+python tools/check_package.py dist/c0-video-remote_0.2.2_all.deb
 ```
 
-这个工作区只构建了本地安装包，**没有提交商店**；`app-builder.json` 的 `store` 段
-用于保留展示文案/截图。正式上架前还需要补上商店要求的 `author`、`share_code` 等字段，
-并用真实设备录制商店审核要求的演示视频。
+`app-builder.json` 的 `store` 段已填写上架文案、分类、作者和分享码 `C0RC`，公开源码仓库为
+<https://github.com/BrathonBai/C0BRC>。v0.2.1 已通过开发者中心的自动检查并提交审核；
+v0.2.2 的低延迟修复需要重新提交商店包后才会上架。
 
 代码结构：
 
@@ -181,6 +199,7 @@ python tools/check_package.py dist/c0-video-remote_0.2.1_all.deb
 | `src/ui.py` | 320×170 界面（Pillow 矢量绘制） |
 | `src/device.py` | c0 framebuffer/evdev/字体 |
 | `src/ble_hid.py` | BlueZ D-Bus GATT 外设、LE 广播、DisplayYesNo 配对代理、报告发送 |
+| `src/bt_tune.py` | 连接建立后请求 15ms 低延迟 BLE 参数（hcitool lecup） |
 | `src/app.py` | 主循环、实体键、Esc 长按退出、BLE 重连/重试 |
 
 `src/ble_hid.py` 的 GATT/D-Bus 结构参考了商店中已工作的 CPZ Cat 与 Pocket Keyboard
@@ -188,6 +207,10 @@ python tools/check_package.py dist/c0-video-remote_0.2.1_all.deb
 
 ### 真机验证记录（2026-12-25）
 
+- v0.2.2：HCI 日志确认 `hcitool lecup` 请求后 iPad 接受 **Connection interval 15.00ms、
+  latency 0、supervision timeout 6000ms**；应用日志确认自动发送了该请求。按键保持/间隔
+  由 40/30ms 调到 22/18ms，输入轮询由 30ms 调到 15ms。另经用户确认，开启 iPad 的
+  「全键盘控制」时抖音方向键会跳错页或卡在过渡页，关闭后恢复正常翻页。
 - v0.2.1 把 App 显示名、界面标题和 APPLaunch 菜单改为 **C0BRC**；包名、配置目录和蓝牙广播名
   保持不变，升级后 iPad 自动重连，无需重新配对。
 - c0（Debian 13，BlueZ 5.82）上安装 v0.1.0，应用成功启动；BlueZ 日志确认
